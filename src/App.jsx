@@ -1,4 +1,3 @@
-
 import "./App.css";
 
 const profile = {
@@ -34,51 +33,45 @@ const projects = [
     number: "02",
   },
   {
-
-
-  name: "PAM'Z Beauty",
-  category: "Full-Stack Development",
-  description:
-    "A salon booking and management system designed to simplify appointments and business operations.",
-  tech: ["React", "Supabase"],
-  link: "https://pamz-hair-works.vercel.app/",
-  github: "",
-  number: "03",
-},
-{
-  name: "ImageZip",
-  category: "Web Development · Tools",
-  description:
-    "An online image compression tool built as part of my 30 Days of Building Online Tools challenge.",
-  tech: ["React", "JavaScript"],
-  link: "https://image-zip-navy.vercel.app/",
-  github: "",
-  number: "04",
-},
-
-
-{
-  name: "Brew & Bloom",
-  category: "Web Development · Hospitality",
-  description:
-    "A beautifully designed website for a coffee and floral brand, combining a welcoming digital experience with an elegant visual identity.",
-  tech: ["React", "JavaScript", "Vercel"],
-  link: "https://brew-and-bloom-rust.vercel.app/",
-  github: "",
-  number: "05",
-},
-{
-  name: "Glow Hair Studio",
-  category: "Web Development · Beauty",
-  description:
-    "A modern website for a hair studio, designed to showcase its brand and provide customers with an engaging online experience.",
-  tech: ["React", "JavaScript", "Vercel"],
-  link: "https://glow-hair-studio.vercel.app/",
-  github: "",
-  number: "06",
-},
-
-,
+    name: "PAM'Z Beauty",
+    category: "Full-Stack Development",
+    description:
+      "A salon booking and management system designed to simplify appointments and business operations.",
+    tech: ["React", "Supabase"],
+    link: "https://pamz-hair-works.vercel.app/",
+    github: "",
+    number: "03",
+  },
+  {
+    name: "ImageZip",
+    category: "Web Development · Tools",
+    description:
+      "An online image compression tool built as part of my 30 Days of Building Online Tools challenge.",
+    tech: ["React", "JavaScript"],
+    link: "https://image-zip-navy.vercel.app/",
+    github: "",
+    number: "04",
+  },
+  {
+    name: "Brew & Bloom",
+    category: "Web Development · Hospitality",
+    description:
+      "A beautifully designed website for a coffee and floral brand, combining a welcoming digital experience with an elegant visual identity.",
+    tech: ["React", "JavaScript", "Vercel"],
+    link: "https://brew-and-bloom-rust.vercel.app/",
+    github: "",
+    number: "05",
+  },
+  {
+    name: "Glow Hair Studio",
+    category: "Web Development · Beauty",
+    description:
+      "A modern website for a hair studio, designed to showcase its brand and provide customers with an engaging online experience.",
+    tech: ["React", "JavaScript", "Vercel"],
+    link: "https://glow-hair-studio.vercel.app/",
+    github: "",
+    number: "06",
+  },
   {
     name: "Ownit",
     category: "Web Development · Entrepreneurship",
@@ -87,18 +80,18 @@ const projects = [
     tech: ["Next.js", "React", "Tailwind CSS"],
     link: "",
     github: "",
-    number: "05",
+    number: "07",
   },
- {
-  name: "Deen Anchor",
-  category: "Web Development · Islamic Lifestyle",
-  description:
-    "A digital experience for daily morning and evening adhkar, designed to support consistency in remembrance and worship.",
-  tech: ["React", "Supabase", "PWA"],
-  link: "https://deen-anchor.vercel.app/",
-  github: "",
-  number: "07",
-},
+  {
+    name: "Deen Anchor",
+    category: "Web Development · Islamic Lifestyle",
+    description:
+      "A digital experience for daily morning and evening adhkar, designed to support consistency in remembrance and worship.",
+    tech: ["React", "Supabase", "PWA"],
+    link: "https://deen-anchor.vercel.app/",
+    github: "",
+    number: "08",
+  },
 ];
 
 const skills = [
@@ -140,17 +133,25 @@ const experiences = [
   },
 ];
 
+function ExternalArrow() {
+  return (
+    <span className="external-arrow" aria-hidden="true">
+      ↗
+    </span>
+  );
+}
+
 function SocialLinks() {
   return (
     <div className="social-links">
       <a href={profile.github} target="_blank" rel="noreferrer">
-        GitHub ↗
+        GitHub <ExternalArrow />
       </a>
       <a href={profile.linkedin} target="_blank" rel="noreferrer">
-        LinkedIn ↗
+        LinkedIn <ExternalArrow />
       </a>
       <a href={profile.instagram} target="_blank" rel="noreferrer">
-        Instagram ↗
+        Instagram <ExternalArrow />
       </a>
     </div>
   );
@@ -178,18 +179,20 @@ function ProjectCard({ project }) {
       <div className="project-links">
         {project.link && (
           <a href={project.link} target="_blank" rel="noreferrer">
-            View live project ↗
+            View live project <ExternalArrow />
           </a>
         )}
 
         {project.github && (
           <a href={project.github} target="_blank" rel="noreferrer">
-            GitHub ↗
+            GitHub <ExternalArrow />
           </a>
         )}
 
         {!project.link && !project.github && (
-          <span className="project-coming-soon">Project details coming soon</span>
+          <span className="project-coming-soon">
+            Project details coming soon
+          </span>
         )}
       </div>
     </article>
@@ -209,7 +212,7 @@ function App() {
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
           <a href="#contact" className="nav-contact">
-            Let's talk ↗
+            Let's talk <ExternalArrow />
           </a>
         </nav>
       </header>
@@ -234,7 +237,7 @@ function App() {
 
             <div className="hero-actions">
               <a href="#projects" className="button button-primary">
-                Explore my work ↗
+                Explore my work <ExternalArrow />
               </a>
               <a href="#contact" className="button button-secondary">
                 Get in touch
@@ -387,9 +390,8 @@ function App() {
           <div className="experience-list">
             {experiences.map((experience, index) => (
               <article className="experience-item" key={experience.role}>
-                <span className="experience-index">
-                  0{index + 1}
-                </span>
+                <span className="experience-index">0{index + 1}</span>
+
                 <div>
                   <h3>{experience.role}</h3>
                   <p className="experience-org">{experience.organization}</p>
@@ -397,6 +399,7 @@ function App() {
                     {experience.description}
                   </p>
                 </div>
+
                 {experience.period && (
                   <span className="experience-period">
                     {experience.period}
@@ -411,11 +414,13 @@ function App() {
         <section className="section contact-section" id="contact">
           <div className="contact-content">
             <span className="section-label">05 / LET'S CONNECT</span>
+
             <h2>
               Have an idea?
               <br />
               <span>Let's build something.</span>
             </h2>
+
             <p>
               Whether you have a project, an opportunity, or simply want to
               connect, I'd love to hear from you.
@@ -425,12 +430,15 @@ function App() {
               href={`mailto:${profile.email}`}
               className="button button-primary contact-button"
             >
-              Send me an email ↗
+              Send me an email <ExternalArrow />
             </a>
 
             <SocialLinks />
           </div>
-          <div className="contact-decoration">✳</div>
+
+          <div className="contact-decoration" aria-hidden="true">
+            ✳
+          </div>
         </section>
       </main>
 

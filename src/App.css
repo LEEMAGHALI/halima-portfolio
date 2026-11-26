@@ -795,3 +795,54 @@ a {
     font-size: 11px;
   }
 }
+
+.external-arrow {
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 0.9em;
+  line-height: 1;
+  vertical-align: 0.05em;
+}
+
+/* Keep the decorative symbol behind the contact content */
+.contact-decoration {
+  z-index: 0;
+  pointer-events: none;
+  font-family: Arial, sans-serif;
+  color: rgba(255, 255, 255, 0.04);
+}
+
+/* Mobile layout fixes */
+@media (max-width: 700px) {
+  .contact-section {
+    isolation: isolate;
+  }
+
+  .contact-content {
+    max-width: 100%;
+  }
+
+  .contact-content h2 {
+    font-size: clamp(38px, 10vw, 52px);
+    letter-spacing: -1.8px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-content > p {
+    max-width: 100%;
+  }
+
+  .contact-decoration {
+    font-size: 150px;
+    right: -45px;
+    top: auto;
+    bottom: 25px;
+    opacity: 0.5;
+  }
+
+  .contact-section .social-links {
+    position: relative;
+    z-index: 1;
+    gap: 16px;
+  }
+}
