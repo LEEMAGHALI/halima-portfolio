@@ -798,10 +798,35 @@ a {
 
 .external-arrow {
   display: inline-block;
-  font-family: Arial, sans-serif;
-  font-size: 0.9em;
-  line-height: 1;
-  vertical-align: 0.05em;
+  position: relative;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.15em;
+  vertical-align: -0.02em;
+  flex: 0 0 auto;
+}
+
+.external-arrow::before {
+  content: "";
+  position: absolute;
+  width: 0.55em;
+  height: 0.55em;
+  top: 0.02em;
+  right: 0.02em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+
+.external-arrow::after {
+  content: "";
+  position: absolute;
+  width: 0.58em;
+  height: 2px;
+  top: 0.39em;
+  left: 0.02em;
+  background: currentColor;
+  transform: rotate(-45deg);
+  transform-origin: center;
 }
 
 /* Keep the decorative symbol behind the contact content */
@@ -844,5 +869,10 @@ a {
     position: relative;
     z-index: 1;
     gap: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .contact-decoration {
+    display: none;
   }
 }

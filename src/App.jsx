@@ -134,11 +134,7 @@ const experiences = [
 ];
 
 function ExternalArrow() {
-  return (
-    <span className="external-arrow" aria-hidden="true">
-      ↗
-    </span>
-  );
+  return <span className="external-arrow" aria-hidden="true" />;
 }
 
 function SocialLinks() {
